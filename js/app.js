@@ -21,7 +21,45 @@ function loadEditor(){const f=currentFile();editor.value=f?.content||'';dirty=fa
 async function openFile(path){if(dirty)await saveFile();activeFile=path;loadEditor();renderTree();renderTabs();}
 function markDirty(){dirty=true;setStatus('Unsaved changes');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveFile(),700);}
 async function saveFile(){const f=currentFile();if(!f)return;try{await pm.updateFile(activeFile,editor.value);dirty=false;setStatus('Saved locally');renderTree();if($('#autoRun').checked)runPreview();}catch(e){setStatus('Save failed');toast('Save error: '+e.message);}}
-function showPanel(name){document.querySelectorAll('.side-tab').forEach(b=>b.classList.toggle('active',b.dataset.panel===name));document.querySelectorAll('.side-panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));}
+
+function showPanel(name) {
+  const sidebar = document.querySelector('.sidebar');
+  const isMobile = window.matchMedia('(max-width: 800px)').matches;
+
+  const currentTab = document.querySelector(
+    `.side-tab[data-panel="${name}"]`
+  );
+
+  const alreadyActive = currentTab?.classList.contains('active');
+
+  // Mobile: tapping the active icon closes the drawer
+  if (isMobile && alreadyActive && sidebar.classList.contains('mobile-open')) {
+    sidebar.classList.remove('mobile-open');
+    return;
+  }
+
+  // Activate selected sidebar tab
+  document.querySelectorAll('.side-tab').forEach(button => {
+    button.classList.toggle(
+      'active',
+      button.dataset.panel === name
+    );
+  });
+
+  // Show selected panel
+  document.querySelectorAll('.side-panel').forEach(panel => {
+    panel.classList.toggle(
+      'active',
+      panel.id === 'panel-' + name
+    );
+  });
+
+  // Open drawer on mobile
+  if (isMobile) {
+    sidebar.classList.add('mobile-open');
+  }
+}
+
 function showBottom(name){activeBottom=name;document.querySelectorAll('.bottom-tab').forEach(b=>b.classList.toggle('active',b.dataset.bottom===name));document.querySelectorAll('.bottom-view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));}
 function runPreview(){if(!pm.current){toast('Create a project first');return;}if(dirty)pm.updateFile(activeFile,editor.value).then(()=>{dirty=false;setStatus('Saved locally');preview.build(pm.current.files);showBottom('preview');toast('Preview updated');});else{preview.build(pm.current.files);showBottom('preview');toast('Preview updated');}}
 function log(type,args){const out=$('#consoleOutput'),row=document.createElement('div');row.className='log-row '+(type==='error'?'error':type==='warn'?'warn':'');row.textContent=`${type.toUpperCase()}: ${args.join(' ')}`;out.append(row);$('#errorCount').textContent=out.querySelectorAll('.error').length;$('#problemsOutput').replaceChildren(...Array.from(out.querySelectorAll('.error')).map(x=>{const d=document.createElement('div');d.className='log-row error';d.textContent=x.textContent;return d;}));}
