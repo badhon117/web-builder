@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>CodeNest — Offline Studio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">&lt;/&gt;</div><div><b>CodeNest</b><small>OFFLINE STUDIO</small></div></div>
+  <div class="project-head"><span class="live-dot"></span><input id="projectName" value="My First Project" aria-label="Project name"><span class="save-status" id="saveStatus">Saved locally</span></div>
+  <div class="top-actions"><button id="newProject" class="icon-btn" title="New project">＋</button><button id="importBtn" class="icon-btn" title="Import project">⇧</button><button id="exportZip" class="btn secondary">Export ZIP</button><button id="runBtn" class="btn primary"><span>▶</span> Run</button></div>
+</header>
+<div class="workspace">
+<aside class="sidebar">
+  <div class="side-tabs"><button class="side-tab active" data-panel="files" title="Files">▤</button><button class="side-tab" data-panel="projects" title="Projects">▣</button><button class="side-tab" data-panel="templates" title="Templates">✦</button><button class="side-tab" data-panel="settings" title="Settings">⚙</button></div>
+  <section class="side-panel active" id="panel-files"><div class="panel-heading"><span>EXPLORER</span><div><button id="newFile" title="New file">＋</button><button id="newFolder" title="New folder">▱</button></div></div><div id="fileTree" class="file-tree"></div><div class="sidebar-foot"><span id="storageLabel">Local storage</span><button id="storageInfo" title="Storage details">ⓘ</button></div></section>
+  <section class="side-panel" id="panel-projects"><div class="panel-heading"><span>PROJECTS</span><button id="projectAdd">＋</button></div><div id="projectList" class="project-list"></div></section>
+  <section class="side-panel" id="panel-templates"><div class="panel-heading"><span>STARTER TEMPLATES</span></div><div id="templateList" class="template-list"></div></section>
+  <section class="side-panel" id="panel-settings"><div class="panel-heading"><span>SETTINGS</span></div><div class="settings-content"><label>Appearance<select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Editor font size<input id="fontSize" type="range" min="12" max="20" value="14"></label><label class="check-row"><input id="autoRun" type="checkbox"> Auto run on save</label><button id="clearAll" class="danger wide">Clear all local projects</button><p class="muted">Projects are stored in this browser using IndexedDB. Export backups regularly.</p></div></section>
+</aside>
+<main class="main-area">
+  <div class="editor-toolbar"><div class="tabs" id="openTabs"></div><div class="toolbar-actions"><button id="findBtn" title="Find in file">⌕</button><button id="undoBtn" title="Undo">↶</button><button id="redoBtn" title="Redo">↷</button><button id="saveBtn" title="Save">✓ Save</button></div></div>
+  <div class="editor-wrap"><div class="line-numbers" id="lineNumbers">1</div><textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>
+  <div class="bottom-panel"><div class="bottom-tabs"><button class="bottom-tab active" data-bottom="preview">Preview</button><button class="bottom-tab" data-bottom="console">Console <span id="errorCount" class="count">0</span></button><button class="bottom-tab" data-bottom="problems">Problems</button><div class="bottom-spacer"></div><select id="viewport"><option value="100%">Desktop · Fit</option><option value="1024px">Laptop · 1024</option><option value="768px">Tablet · 768</option><option value="390px">Mobile · 390</option><option value="320px">Small · 320</option></select><button id="refreshPreview" title="Refresh preview">⟳</button><button id="previewFull" title="Fullscreen preview">⛶</button></div>
+    <section class="bottom-view active" id="view-preview"><div class="preview-stage"><div class="preview-frame" id="previewFrameWrap"><iframe id="preview" title="Website preview" sandbox="allow-scripts allow-forms allow-modals allow-popups" srcdoc="<body style='font-family:system-ui;padding:2rem;color:#888'>Create a project and press Run.</body>"></iframe></div></div></section>
+    <section class="bottom-view log-view" id="view-console"><div id="consoleOutput" class="console-output"><div class="log-muted">Console output appears here after Run.</div></div></section>
+    <section class="bottom-view log-view" id="view-problems"><div id="problemsOutput" class="console-output"><div class="log-muted">No known problems.</div></div></section>
+  </div>
+  <footer class="statusbar"><span><i class="live-dot"></i> Offline ready</span><span id="fileInfo">HTML · UTF-8</span><span id="cursorInfo">Ln 1, Col 1</span><span id="statusRight">IndexedDB</span></footer>
+</main>
+</div>
+</div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Create</h3><button id="modalClose">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn secondary" id="modalCancel">Cancel</button><button class="btn primary" id="modalConfirm">Create</button></div></div></div>
+<input type="file" id="fileInput" hidden>
+<div id="toast" class="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

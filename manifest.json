@@ -1,0 +1,9 @@
+{
+  "name": "CodeNest Offline Studio",
+  "short_name": "CodeNest",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#10131c",
+  "theme_color": "#10131c",
+  "description": "Offline web development workspace"
+}
