@@ -1,0 +1,10 @@
+export class Editor{
+ constructor(el,linesEl){this.el=el;this.lines=linesEl;this.history=[];this.future=[];this.last='';this.onChange=()=>{};this.el.addEventListener('input',()=>{this.updateLines();this.updateCursor();this.onChange(this.value);});this.el.addEventListener('scroll',()=>this.lines.scrollTop=this.el.scrollTop);this.el.addEventListener('keyup',()=>this.updateCursor());this.el.addEventListener('click',()=>this.updateCursor());this.el.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=this.el.selectionStart,t=this.el.selectionEnd;this.el.setRangeText('  ',s,t,'end');this.updateLines();this.onChange(this.value);}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();document.querySelector('#saveBtn').click();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();document.querySelector('#findBtn').click();}});}
+ get value(){return this.el.value;}set value(v){this.el.value=v??'';this.last=this.value;this.updateLines();this.updateCursor();}
+ updateLines(){const n=this.value.split('\n').length;this.lines.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');}
+ updateCursor(){const p=this.el.selectionStart,b=this.value.slice(0,p).split('\n');document.querySelector('#cursorInfo').textContent=`Ln ${b.length}, Col ${b[b.length-1].length+1}`;}
+ pushHistory(){if(this.value!==this.history.at(-1)){this.history.push(this.value);if(this.history.length>100)this.history.shift();this.future=[];}}
+ undo(){if(!this.history.length)return;this.future.push(this.value);this.el.value=this.history.pop()||'';this.updateLines();this.onChange(this.value);}
+ redo(){if(!this.future.length)return;this.history.push(this.value);this.el.value=this.future.pop();this.updateLines();this.onChange(this.value);}
+ find(){const q=prompt('Find text in this file:');if(!q)return;const i=this.value.toLowerCase().indexOf(q.toLowerCase());if(i<0){alert('No match found');return;}this.el.focus();this.el.setSelectionRange(i,i+q.length);}
+}
